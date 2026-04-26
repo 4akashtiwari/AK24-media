@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ak24 | Creative Media Company</title>
+    <meta name="description" content="ak24 | We capture the unseen.">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Cinema Bars -->
+    <div class="cinema-bar top"></div>
+    <div class="cinema-bar bottom"></div>
+
+    <!-- Custom Cursor -->
+    <div class="custom-cursor" id="cursor"></div>
+
+    <!-- Ambient / Live Background Effects -->
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="rain-overlay"></div>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container" id="navContainer">
+            <a href="#" class="logo hover-target">ak<span>24</span></a>
+            
+            <button class="hamburger hover-target" id="hamburgerBtn">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <div class="nav-links">
+                <a href="#home" class="hover-target"><i class="fa-solid fa-house"></i><span>Home</span></a>
+                <a href="#services" class="hover-target"><i class="fa-solid fa-layer-group"></i><span>Services</span></a>
+                <a href="#works" class="hover-target"><i class="fa-solid fa-film"></i><span>Works</span></a>
+                <a href="#trending" class="hover-target"><i class="fa-solid fa-fire"></i><span>Trending</span></a>
+                <a href="#contact" class="hover-target"><i class="fa-solid fa-envelope"></i><span>Contact</span></a>
+            </div>
+            
+            <a href="#contact" class="btn hover-target" id="mainTalkBtn">Let's Talk</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <!-- Live Wallpaper Background + Particles -->
+        <div class="hero-bg" id="heroBg"></div>
+        <div class="particles">
+            <div class="particle" style="left: 10%; animation-duration: 4s; animation-delay: 0s;"></div>
+            <div class="particle" style="left: 30%; animation-duration: 5s; animation-delay: 1s;"></div>
+            <div class="particle" style="left: 60%; animation-duration: 3.5s; animation-delay: 2s;"></div>
+            <div class="particle" style="left: 80%; animation-duration: 6s; animation-delay: 0.5s;"></div>
+        </div>
+        
+        <div class="hero-content">
+            <h1 class="hover-target" id="heroHeadline">We capture the unseen.</h1>
+            <p id="heroSubtext">Welcome to ak24. A creative media company that bends reality through stunning design, video production, and deep cinematic experiences.</p>
+            <div class="hero-buttons">
+                <a href="#works" class="btn hover-target">Explore Our Works</a>
+                <button class="btn btn-outline hover-target gallery-item" data-type="video" data-media="dQw4w9WgXcQ">
+                    <i class="fa-solid fa-play" style="margin-right:0.5rem"></i> Watch Reel
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section with Tilt Effect -->
+    <section class="services reveal" id="services">
+        <h2>Creative Capabilities</h2>
+        <p style="text-align: center; margin: 0 auto 3rem auto;">We empower brands with next-generation digital media that captivates and converts.</p>
+        
+        <div class="services-grid">
+            <div class="card tilt-card hover-target">
+                <i class="fa-solid fa-video card-icon"></i>
+                <h3>Cinematography</h3>
+                <p>Moody storytelling, commercials, and high-end visual effects.</p>
+            </div>
+            <div class="card tilt-card hover-target">
+                <i class="fa-solid fa-camera-retro card-icon"></i>
+                <h3>Photography</h3>
+                <p>Studio-quality and street photography tailored for modern brands.</p>
+            </div>
+            <div class="card tilt-card hover-target">
+                <i class="fa-solid fa-pen-nib card-icon"></i>
+                <h3>Digital Design</h3>
+                <p>From visual identity to stunning user interfaces.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Highlight Section (Current Project) -->
+    <section class="portfolio reveal" id="portfolio">
+        <h2 id="currentProjectSectionLabel">Featured Project</h2>
+        <p style="text-align: center; margin: 0 auto 2rem auto;" id="currentProjectSectionDesc">A glimpse into our creative process behind the lens.</p>
+        
+        <div class="portfolio-item" id="currentProjectItem">
+            <img src="./assets/real_project.png" alt="Featured Project" class="hover-target gallery-item" data-type="image" data-media="./assets/real_project.png" id="currentProjectImg" style="cursor:none;">
+            <div class="portfolio-content">
+                <span class="tag" id="currentProjectTag">Production Set</span>
+                <h3 id="currentProjectTitle">Midnight Downpour</h3>
+                <p id="currentProjectDesc">We directed a highly intensive, rain-soaked shoot for an upcoming neo-noir short film. Utilizing custom lighting setups and high-speed cinema lenses, we captured every droplet with absolute precision.</p>
+                <a href="#works" class="btn btn-outline hover-target" style="margin-top: 1.5rem;">See More Works</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Works Archive -->
+    <section class="works-archive reveal" id="works">
+        <div class="works-header">
+            <h2 class="hover-target">Works Archive</h2>
+            <p>Explore our complete portfolio of past projects and media campaigns.</p>
+        </div>
+
+        <div class="works-grid" id="worksGrid">
+            <!-- Dynamic works injected via JS -->
+            
+            <div class="work-card gallery-item hover-target" data-type="video" data-media="dQw4w9WgXcQ">
+                <img src="https://images.unsplash.com/photo-1515694346937-94d85e41e6f0?ixlib=rb-4.0.3&w=1200" alt="Work">
+                <div class="work-overlay">
+                    <h4>Urban Reflections</h4>
+                    <p>Cinematography (Demo Video)</p>
+                    <span class="work-action">Play Film</span>
+                </div>
+            </div>
+
+            <div class="work-card gallery-item hover-target" data-type="image" data-media="https://images.unsplash.com/photo-1504221507732-5246c045949b?ixlib=rb-4.0.3&w=1200">
+                <img src="https://images.unsplash.com/photo-1504221507732-5246c045949b?ixlib=rb-4.0.3&w=1200" alt="Work">
+                <div class="work-overlay">
+                    <h4>Neon Night</h4>
+                    <p>Photography</p>
+                    <span class="work-action">View Case</span>
+                </div>
+            </div>
+            
+        </div>
+    </section>
+
+    <!-- ===== TRENDING MEDIA SECTION ===== -->
+    <section class="trending-section reveal" id="trending">
+        <div class="trending-header">
+            <div class="trending-badge"><i class="fa-solid fa-fire"></i> Trending Now</div>
+            <h2>Trending Media</h2>
+            <p>What the world is watching right now — curated by ak24.</p>
+        </div>
+        <div class="trending-grid" id="trendingGrid">
+            <!-- Injected by JS -->
+            <p class="trending-empty" id="trendingEmpty" style="display:none;">No trending media added yet.</p>
+        </div>
+    </section>
+
+    <!-- Center of Attraction: Lightbox Modal -->
+    <div class="lightbox" id="lightbox">
+        <div class="lightbox-content">
+            <button class="close-lightbox hover-target" id="closeLightbox"><i class="fa-solid fa-xmark"></i></button>
+            <div class="media-container" id="mediaContainer">
+                <!-- Image or iframe injected here -->
+            </div>
+            <div class="lightbox-info">
+                <h3 class="lightbox-title" id="lightboxTitle">Project Title</h3>
+                <span class="lightbox-category" id="lightboxCategory">Category</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Section -->
+    <section class="contact-section reveal" id="contact">
+        <h2 class="hover-target" style="text-shadow: 0 0 20px var(--primary);" id="contactHeadline">Ready to Create?</h2>
+        <p id="contactSubtext">Whether you need a commercial, a brand identity, or a visual overhaul, we are ready to build it.</p>
+        <a href="mailto:message.ak24@gmail.com" class="btn hover-target" id="contactEmailBtn" style="padding: 1rem 3rem; font-size: 1.2rem;">
+            <i class="fa-solid fa-envelope" style="margin-right:0.5rem;"></i> <span id="contactEmailText">message.ak24@gmail.com</span>
+        </a>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 <span onclick="window.location.href='admin.html'" style="cursor: default;">ak24 Media</span>. All rights reserved. Let's create something beautiful together.</p>
+    </footer>
+
+    <script>
+        // Custom Cursor Tracker
+        const cursor = document.getElementById('cursor');
+        
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.display = 'block';
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+        
+        document.addEventListener('mouseleave', () => {
+            cursor.style.display = 'none';
+        });
+
+        const initHoverTargets = () => {
+            const hoverTargets = document.querySelectorAll('.hover-target, .btn, a, .card, .work-card, .trending-card');
+            hoverTargets.forEach(target => {
+                target.removeEventListener('mouseenter', addHover);
+                target.removeEventListener('mouseleave', removeHover);
+                target.addEventListener('mouseenter', addHover);
+                target.addEventListener('mouseleave', removeHover);
+            });
+            
+            const videoTargets = document.querySelectorAll('.video-work, [data-type="video"]');
+            videoTargets.forEach(target => {
+                target.addEventListener('mouseenter', () => cursor.classList.add('play-hover'));
+                target.addEventListener('mouseleave', () => cursor.classList.remove('play-hover'));
+            });
+        };
+        const addHover = () => cursor.classList.add('hover');
+        const removeHover = () => cursor.classList.remove('hover');
+
+        initHoverTargets();
+
+        // 3D Tilt Effect on Services Cards
+        const tiltCards = document.querySelectorAll('.tilt-card');
+        tiltCards.forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const xc = rect.width / 2;
+                const yc = rect.height / 2;
+                const dx = x - xc;
+                const dy = y - yc;
+                card.style.transform = `rotateY(${dx / 10}deg) rotateX(${-dy / 10}deg) translateY(-10px) scale(1.02)`;
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'rotateY(0deg) rotateX(0deg) translateY(0) scale(1)';
+            });
+        });
+
+        // Taskbar Navigation & Parallax
+        const nav = document.getElementById('navbar');
+        const heroBg = document.getElementById('heroBg');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) { nav.classList.add('nav-scrolled'); } 
+            else { nav.classList.remove('nav-scrolled'); }
+            
+            const scrollPercent = window.scrollY / window.innerHeight;
+            if(scrollPercent < 1.5) {
+                heroBg.style.transform = `translateY(${window.scrollY * 0.3}px) scale(${1 + scrollPercent * 0.1})`;
+            }
+            
+            if(window.scrollY > 300) { document.body.classList.add('cinematic'); }
+            else { document.body.classList.remove('cinematic'); }
+        });
+
+        // Hamburger Menu Logic
+        const navContainer = document.getElementById('navContainer');
+        const hamburgerBtn = document.getElementById('hamburgerBtn');
+        hamburgerBtn.addEventListener('click', () => {
+            navContainer.classList.toggle('mobile-open');
+        });
+
+        // Intersection Observer for Scroll Magic Reveals
+        const observerOptions = { threshold: 0.1, rootMargin: "0px 0px -50px 0px" };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) { entry.target.classList.add('active'); }
+            });
+        }, observerOptions);
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Load Admin Projects from LocalStorage
+        const loadCustomWorks = () => {
+            const grid = document.getElementById('worksGrid');
+            const savedWorks = JSON.parse(localStorage.getItem('ak24_works')) || [];
+            
+            savedWorks.forEach(work => {
+                const div = document.createElement('div');
+                const isVideo = work.type === 'video';
+                div.className = `work-card gallery-item hover-target ${isVideo ? 'video-work' : ''}`;
+                div.setAttribute('data-type', work.type);
+                div.setAttribute('data-media', work.mediaUrl);
+                div.innerHTML = `
+                    <img src="${work.imagePreview}" alt="${work.title}">
+                    <div class="work-overlay">
+                        <h4>${work.title}</h4>
+                        <p>${work.category}</p>
+                        <span class="work-action">${isVideo ? 'Play Film' : 'View Case'}</span>
+                    </div>
+                `;
+                grid.insertBefore(div, grid.firstChild);
+            });
+        };
+
+        // Load Trending Media
+        const loadTrendingMedia = () => {
+            const grid = document.getElementById('trendingGrid');
+            const emptyMsg = document.getElementById('trendingEmpty');
+            const items = JSON.parse(localStorage.getItem('ak24_trending')) || [];
+
+            // Remove old dynamic items
+            grid.querySelectorAll('.trending-card').forEach(el => el.remove());
+
+            if (items.length === 0) {
+                emptyMsg.style.display = 'block';
+                return;
+            }
+            emptyMsg.style.display = 'none';
+
+            items.forEach(item => {
+                const isVideo = item.type === 'video';
+                let ytId = item.mediaUrl;
+                if (ytId && ytId.includes('youtube.com/watch?v=')) ytId = ytId.split('v=')[1].split('&')[0];
+                else if (ytId && ytId.includes('youtu.be/')) ytId = ytId.split('youtu.be/')[1].split('?')[0];
+
+                const thumb = isVideo
+                    ? (item.imagePreview || `https://img.youtube.com/vi/${ytId}/maxresdefault.jpg`)
+                    : item.mediaUrl;
+
+                const card = document.createElement('div');
+                card.className = `trending-card gallery-item hover-target ${isVideo ? 'video-work' : ''}`;
+                card.setAttribute('data-type', item.type);
+                card.setAttribute('data-media', item.mediaUrl);
+                card.innerHTML = `
+                    <div class="trending-thumb">
+                        <img src="${thumb}" alt="${item.title}" onerror="this.src='https://images.unsplash.com/photo-1542314831-c6a4d14eccbc?q=80&w=800'">
+                        ${isVideo ? '<div class="trending-play-icon"><i class="fa-solid fa-play"></i></div>' : ''}
+                        <div class="trending-rank">#<span class="rank-num"></span></div>
+                    </div>
+                    <div class="trending-info">
+                        <span class="trending-type-badge">${isVideo ? '<i class="fa-brands fa-youtube"></i> Video' : '<i class="fa-solid fa-image"></i> Photo'}</span>
+                        <h4>${item.title}</h4>
+                        <p>${item.desc || ''}</p>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+
+            // Assign rank numbers visually
+            grid.querySelectorAll('.rank-num').forEach((el, i) => el.textContent = i + 1);
+        };
+
+        // Lightbox + YouTube Video Logic
+        const attachLightboxLogic = () => {
+            const galleryItems = document.querySelectorAll('.gallery-item');
+            const lightbox = document.getElementById('lightbox');
+            const mediaContainer = document.getElementById('mediaContainer');
+            const lightboxTitle = document.getElementById('lightboxTitle');
+            const lightboxCategory = document.getElementById('lightboxCategory');
+            const closeLightbox = document.getElementById('closeLightbox');
+
+            initHoverTargets();
+
+            galleryItems.forEach(item => {
+                item.addEventListener('click', () => {
+                    const type = item.getAttribute('data-type');
+                    const mediaVal = item.getAttribute('data-media');
+                    let title = "Featured Media";
+                    let category = "";
+                    
+                    if(item.querySelector('.work-overlay h4')) {
+                        title = item.querySelector('.work-overlay h4').innerText;
+                        category = item.querySelector('.work-overlay p').innerText;
+                    } else if(item.querySelector('.trending-info h4')) {
+                        title = item.querySelector('.trending-info h4').innerText;
+                        category = item.querySelector('.trending-type-badge') ? item.querySelector('.trending-type-badge').innerText : '';
+                    }
+
+                    mediaContainer.innerHTML = '';
+
+                    if (type === 'video') {
+                        let ytId = mediaVal;
+                        if (ytId.includes('youtube.com/watch?v=')) { ytId = ytId.split('v=')[1].split('&')[0]; }
+                        else if (ytId.includes('youtu.be/')) { ytId = ytId.split('youtu.be/')[1].split('?')[0]; }
+                        mediaContainer.innerHTML = `<iframe src="https://www.youtube.com/embed/${ytId}?autoplay=1" allow="autoplay; fullscreen" frameborder="0"></iframe>`;
+                    } else {
+                        mediaContainer.innerHTML = `<img src="${mediaVal}" alt="Featured Work">`;
+                    }
+
+                    lightboxTitle.innerText = title;
+                    lightboxCategory.innerText = category;
+                    lightbox.classList.add('active');
+                    document.body.style.overflow = 'hidden';
+                });
+            });
+
+            const closeBox = () => {
+                lightbox.classList.remove('active');
+                mediaContainer.innerHTML = '';
+                document.body.style.overflow = 'auto'; 
+            };
+
+            closeLightbox.addEventListener('click', closeBox);
+            lightbox.addEventListener('click', (e) => { if (e.target === lightbox) { closeBox(); } });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && lightbox.classList.contains('active')) { closeBox(); }
+            });
+        };
+
+        // Load Live Site Settings
+        const loadSettings = () => {
+            const settings = JSON.parse(localStorage.getItem('ak24_settings'));
+            if(settings) {
+                if(settings.headline) document.getElementById('heroHeadline').innerText = settings.headline;
+                if(settings.subtext) document.getElementById('heroSubtext').innerText = settings.subtext;
+                if(settings.email) {
+                    document.getElementById('contactEmailText').innerText = settings.email;
+                    document.getElementById('contactEmailBtn').href = 'mailto:' + settings.email;
+                }
+                if(settings.contactHeadline) document.getElementById('contactHeadline').innerText = settings.contactHeadline;
+                if(settings.contactSubtext) document.getElementById('contactSubtext').innerText = settings.contactSubtext;
+            }
+
+            // Load Current Project
+            const proj = JSON.parse(localStorage.getItem('ak24_currentProject'));
+            if(proj) {
+                if(proj.title) document.getElementById('currentProjectTitle').innerText = proj.title;
+                if(proj.tag) document.getElementById('currentProjectTag').innerText = proj.tag;
+                if(proj.desc) document.getElementById('currentProjectDesc').innerText = proj.desc;
+                if(proj.mediaUrl) {
+                    const img = document.getElementById('currentProjectImg');
+                    img.src = proj.mediaUrl;
+                    img.setAttribute('data-type', proj.type || 'image');
+                    img.setAttribute('data-media', proj.mediaUrl);
+                }
+            }
+        };
+
+        // Init
+        loadSettings();
+        loadCustomWorks();
+        loadTrendingMedia();
+        attachLightboxLogic();
+
+    </script>
+</body>
+</html>

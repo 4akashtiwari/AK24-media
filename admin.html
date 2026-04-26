@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ak24 | Admin Portal</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            display: flex; justify-content: center; align-items: flex-start;
+            min-height: 100vh; padding: 2rem;
+            background-color: var(--bg-dark);
+            background-image: radial-gradient(circle at top left, rgba(0, 240, 255, 0.05) 0%, transparent 40%);
+            cursor: auto;
+        }
+        #loginScreen {
+            background: var(--bg-card); backdrop-filter: blur(15px); border: 1px solid var(--glass-border);
+            padding: 3rem; border-radius: 20px; width: 100%; max-width: 400px; text-align: center;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5); transition: opacity 0.5s ease;
+            margin: auto; margin-top: 10vh;
+        }
+        #loginScreen h2 { font-size: 2rem; margin-bottom: 0.5rem; }
+        .input-group { margin-bottom: 1.5rem; text-align: left; }
+        .input-group label { display: block; margin-bottom: 0.5rem; color: var(--text-dim); font-size: 0.9rem; letter-spacing: 0.5px; }
+        .input-group input, .input-group select, .input-group textarea {
+            width: 100%; padding: 1rem; background: rgba(0,0,0,0.2);
+            border: 1px solid var(--glass-border); border-radius: 8px; color: var(--text-light);
+            outline: none; font-family: var(--font-body); font-size: 0.95rem;
+        }
+        .input-group input:focus, .input-group select:focus, .input-group textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(0,240,255,0.1); }
+        #loginError { color: #ff4d4d; font-size: 0.9rem; margin-bottom: 1rem; display: none; }
+        
+        #dashboardScreen { display: none; width: 100%; max-width: 1400px; animation: fadeIn 0.8s ease forwards; margin: 0 auto; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .dashboard-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 3rem; flex-wrap: wrap; gap: 1rem; }
+        
+        .grid-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+        .panel { background: var(--bg-card); backdrop-filter: blur(10px); border: 1px solid var(--glass-border); padding: 2rem; border-radius: 20px; height: fit-content; }
+        .panel h3 { margin-bottom: 1.5rem; border-bottom: 1px solid var(--glass-border); padding-bottom: 1rem; font-size: 1.1rem; letter-spacing: 0.5px; }
+        .panel h3 i { color: var(--primary); margin-right: 0.5rem; }
+
+        .tab-bar { display: flex; gap: 0.5rem; margin-bottom: 2rem; flex-wrap: wrap; }
+        .tab-btn { padding: 0.6rem 1.4rem; border-radius: 30px; border: 1px solid var(--glass-border); background: transparent; color: var(--text-dim); cursor: pointer; font-family: var(--font-body); font-size: 0.9rem; transition: all 0.3s ease; }
+        .tab-btn.active { background: linear-gradient(45deg, var(--secondary), rgba(0,240,255,0.8)); color: #fff; border-color: transparent; box-shadow: 0 4px 20px rgba(0,240,255,0.2); }
+        .tab-btn:hover:not(.active) { border-color: var(--primary); color: var(--text-light); }
+        .tab-panel { display: none; }
+        .tab-panel.active { display: block; }
+
+        .uploaded-works { max-height: 400px; overflow-y: auto; }
+        .work-item { display: flex; align-items: center; justify-content: space-between; background: rgba(0,0,0,0.2); padding: 1rem; border-radius: 12px; margin-bottom: 1rem; gap: 1rem; border: 1px solid transparent; transition: border-color 0.3s; }
+        .work-item:hover { border-color: var(--glass-border); }
+        .work-item img { width: 60px; height: 60px; object-fit: cover; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); flex-shrink: 0; }
+        .work-details { flex-grow: 1; overflow: hidden; }
+        .work-details h4 { font-size: 1rem; margin-bottom: 0.2rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .work-details p { font-size: 0.8rem; margin: 0; color: var(--primary); }
+        
+        .btn-delete { background: rgba(255, 77, 77, 0.1); color: #ff4d4d; border: 1px solid rgba(255, 77, 77, 0.3); width: 40px; height: 40px; border-radius: 50%; cursor: pointer; transition: all 0.3s ease; flex-shrink: 0; }
+        .btn-delete:hover { background: #ff4d4d; color: #fff; }
+
+        .success-toast { position: fixed; bottom: 2rem; right: 2rem; background: rgba(0,30,30,0.9); border: 1px solid var(--primary); color: var(--text-light); padding: 1rem 1.5rem; border-radius: 12px; font-family: var(--font-body); box-shadow: 0 8px 30px rgba(0,0,0,0.5), 0 0 20px rgba(0,240,255,0.2); transform: translateY(100px); opacity: 0; transition: all 0.4s cubic-bezier(0.16,1,0.3,1); z-index: 9999; display: flex; align-items: center; gap: 0.8rem; }
+        .success-toast.show { transform: translateY(0); opacity: 1; }
+        .success-toast i { color: var(--primary); }
+
+        .pw-hint { font-size: 0.78rem; color: var(--text-dim); margin-top: 0.5rem; padding: 0.6rem 0.8rem; background: rgba(0,240,255,0.05); border-radius: 8px; border: 1px solid var(--glass-border); line-height: 1.5; }
+        .pw-hint code { color: var(--primary); background: rgba(0,240,255,0.1); padding: 0.1rem 0.4rem; border-radius: 4px; font-size: 0.8rem; }
+
+        @media (max-width: 900px) { .grid-layout { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="loginScreen">
+        <a href="index.html" class="logo" style="margin-bottom: 1rem; display: inline-block;">ak<span>24</span></a>
+        <h2>Admin Portal</h2>
+        <p style="text-align: center; font-size: 0.9rem; margin-bottom: 2rem; color: var(--text-dim);">Deployment Access</p>
+        
+        <p id="loginError"><i class="fa-solid fa-circle-exclamation"></i> Incorrect password. Please try again.</p>
+        <div class="input-group">
+            <label>Master Password</label>
+            <input type="password" id="passwordInput" placeholder="Enter secure password">
+        </div>
+        <button class="btn" style="width: 100%; border-radius: 8px;" onclick="attemptLogin()">
+            <i class="fa-solid fa-lock"></i> Secure Login
+        </button>
+        <div class="pw-hint" style="margin-top: 1.5rem; text-align: left;">
+            <i class="fa-solid fa-shield-halved" style="color:var(--primary);"></i>
+            Passwords are stored as <code>SHA-256</code> hashes in <code>localStorage</code>. Default password is set on first use.
+        </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div id="dashboardScreen">
+        <div class="dashboard-header">
+            <div>
+                <h2 style="margin-bottom: 0.2rem;">Dashboard</h2>
+                <p style="margin:0; color: var(--text-dim); font-size: 0.95rem;">ak24 Admin Control Panel</p>
+            </div>
+            <div style="display:flex; gap:1rem; flex-wrap:wrap; align-items:center;">
+                <button class="btn btn-outline" style="border-radius: 8px;" onclick="document.getElementById('changePasswordModal').style.display='flex'">
+                    <i class="fa-solid fa-key"></i> Change Password
+                </button>
+                <a href="index.html" class="btn" style="border-radius: 8px;">
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i> Live Site
+                </a>
+            </div>
+        </div>
+
+        <!-- Tab Bar -->
+        <div class="tab-bar">
+            <button class="tab-btn active" onclick="switchTab('siteTab', this)"><i class="fa-solid fa-pen-to-square"></i> Site Copy</button>
+            <button class="tab-btn" onclick="switchTab('projectTab', this)"><i class="fa-solid fa-star"></i> Current Project</button>
+            <button class="tab-btn" onclick="switchTab('worksTab', this)"><i class="fa-solid fa-cloud-arrow-up"></i> Works Archive</button>
+            <button class="tab-btn" onclick="switchTab('trendingTab', this)"><i class="fa-solid fa-fire"></i> Trending Media</button>
+            <button class="tab-btn" onclick="switchTab('securityTab', this)"><i class="fa-solid fa-shield-halved"></i> Security</button>
+        </div>
+
+        <!-- TAB: Site Copy -->
+        <div class="tab-panel active" id="siteTab">
+            <div class="panel">
+                <h3><i class="fa-solid fa-pen-to-square"></i> Live Site Copy & Settings</h3>
+                <form id="settingsForm">
+                    <div class="input-group">
+                        <label>Hero Headline</label>
+                        <input type="text" id="setHeadline" placeholder="e.g. We capture the unseen.">
+                    </div>
+                    <div class="input-group">
+                        <label>Hero Subtext</label>
+                        <textarea id="setSubtext" rows="3" placeholder="Welcome to ak24. A creative media company..."></textarea>
+                    </div>
+                    <div class="input-group">
+                        <label>Contact Section Headline</label>
+                        <input type="text" id="setContactHeadline" placeholder="e.g. Ready to Create?">
+                    </div>
+                    <div class="input-group">
+                        <label>Contact Section Subtext</label>
+                        <textarea id="setContactSubtext" rows="2" placeholder="Whether you need a commercial..."></textarea>
+                    </div>
+                    <div class="input-group">
+                        <label>Contact Email</label>
+                        <input type="email" id="setEmail" placeholder="e.g. message.ak24@gmail.com">
+                    </div>
+                    <button type="submit" class="btn" style="width: 100%; border-radius: 8px;"><i class="fa-solid fa-rotate"></i> Sync to Live Site</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- TAB: Current Project -->
+        <div class="tab-panel" id="projectTab">
+            <div class="panel">
+                <h3><i class="fa-solid fa-star"></i> Featured / Current Project</h3>
+                <form id="projectForm">
+                    <div class="input-group" style="display:flex; gap:1rem;">
+                        <div style="flex:1;">
+                            <label>Project Title</label>
+                            <input type="text" id="projTitle" placeholder="e.g. Midnight Downpour">
+                        </div>
+                        <div style="flex:1;">
+                            <label>Tag / Category Label</label>
+                            <input type="text" id="projTag" placeholder="e.g. Production Set">
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label>Project Description</label>
+                        <textarea id="projDesc" rows="4" placeholder="Describe this project..."></textarea>
+                    </div>
+                    <div class="input-group">
+                        <label>Media Type</label>
+                        <select id="projType">
+                            <option value="image">Image</option>
+                            <option value="video">YouTube Video</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Image / YouTube URL</label>
+                        <input type="url" id="projMediaUrl" placeholder="https://... or ./assets/your-image.png">
+                    </div>
+                    <button type="submit" class="btn" style="width: 100%; border-radius: 8px;"><i class="fa-solid fa-rotate"></i> Update Featured Project</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- TAB: Works Archive -->
+        <div class="tab-panel" id="worksTab">
+            <div class="grid-layout">
+                <div class="panel">
+                    <h3><i class="fa-solid fa-cloud-arrow-up"></i> Upload New Work</h3>
+                    <form id="uploadForm">
+                        <div class="input-group">
+                            <label>Format Type</label>
+                            <select id="workType" onchange="toggleMediaInput()">
+                                <option value="image">Image Only</option>
+                                <option value="video">YouTube Video</option>
+                            </select>
+                        </div>
+                        <div class="input-group" style="display:flex; gap:1rem;">
+                            <div style="flex:1;">
+                                <label>Project Title</label>
+                                <input type="text" id="workTitle" placeholder="e.g. Neon Symphony" required>
+                            </div>
+                            <div style="flex:1;">
+                                <label>Category</label>
+                                <input type="text" id="workCategory" placeholder="e.g. Cinematography" required>
+                            </div>
+                        </div>
+                        
+                        <div class="input-group" id="mediaUrlGroup">
+                            <label id="mediaUrlLabel">High-Res Image URL</label>
+                            <input type="url" id="workMediaUrl" placeholder="https://unsplash.com/... or /assets/..." required>
+                        </div>
+                        
+                        <div class="input-group" id="ytPreviewGroup" style="display: none;">
+                            <label>Video Thumbnail URL (Optional)</label>
+                            <input type="url" id="workPreviewUrl" placeholder="https://... leave blank to auto-fetch from YouTube">
+                        </div>
+
+                        <button type="submit" class="btn btn-outline" style="width: 100%; border-radius: 8px;"><i class="fa-solid fa-plus"></i> Add to Works Archive</button>
+                    </form>
+                </div>
+
+                <div class="panel">
+                    <h3><i class="fa-solid fa-layer-group"></i> Active Grid Projects</h3>
+                    <div class="uploaded-works" id="worksList"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB: Trending Media -->
+        <div class="tab-panel" id="trendingTab">
+            <div class="grid-layout">
+                <div class="panel">
+                    <h3><i class="fa-solid fa-fire"></i> Add Trending Item</h3>
+                    <form id="trendingForm">
+                        <div class="input-group">
+                            <label>Media Type</label>
+                            <select id="trendingType" onchange="toggleTrendingInput()">
+                                <option value="video">YouTube Video</option>
+                                <option value="image">Image</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label>Title</label>
+                            <input type="text" id="trendingTitle" placeholder="e.g. Cinematic Drone Reel" required>
+                        </div>
+                        <div class="input-group">
+                            <label>Short Description</label>
+                            <input type="text" id="trendingDesc" placeholder="e.g. Shot in 4K over Mumbai">
+                        </div>
+                        <div class="input-group">
+                            <label id="trendingMediaLabel">YouTube URL / ID</label>
+                            <input type="text" id="trendingMediaUrl" placeholder="https://youtu.be/..." required>
+                        </div>
+                        <div class="input-group" id="trendingThumbGroup">
+                            <label>Custom Thumbnail URL (Optional)</label>
+                            <input type="url" id="trendingThumb" placeholder="Leave blank to auto-fetch from YouTube">
+                        </div>
+                        <button type="submit" class="btn btn-outline" style="width: 100%; border-radius: 8px;"><i class="fa-solid fa-fire"></i> Add to Trending</button>
+                    </form>
+                </div>
+
+                <div class="panel">
+                    <h3><i class="fa-solid fa-ranking-star"></i> Active Trending Items</h3>
+                    <div class="uploaded-works" id="trendingList"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB: Security -->
+        <div class="tab-panel" id="securityTab">
+            <div class="panel" style="max-width: 500px;">
+                <h3><i class="fa-solid fa-shield-halved"></i> Password & Security</h3>
+                <div class="pw-hint" style="margin-bottom: 1.5rem; font-size: 0.85rem; line-height: 1.7;">
+                    <p style="margin: 0 0 0.5rem 0; color: var(--text-light);"><strong>How passwords are stored:</strong></p>
+                    Passwords are <strong>never stored in plain text</strong>. When you set a password, it is hashed
+                    using <code>SHA-256</code> (via the browser's Web Crypto API) and only the hash is saved to
+                    <code>localStorage</code>. At login, the entered password is hashed and compared against the stored hash.
+                    <br><br>
+                    The default password is <code>ak24-admin</code> (set automatically on first visit).
+                </div>
+                <form id="pwChangeForm">
+                    <div class="input-group">
+                        <label>Current Password</label>
+                        <input type="password" id="pwCurrent" placeholder="Your current password">
+                    </div>
+                    <div class="input-group">
+                        <label>New Password</label>
+                        <input type="password" id="pwNew" placeholder="Min. 8 characters">
+                    </div>
+                    <div class="input-group">
+                        <label>Confirm New Password</label>
+                        <input type="password" id="pwConfirm" placeholder="Re-enter new password">
+                    </div>
+                    <p id="pwError" style="color:#ff4d4d; font-size:0.85rem; margin-bottom:1rem; display:none;"></p>
+                    <button type="submit" class="btn" style="width:100%; border-radius:8px;"><i class="fa-solid fa-key"></i> Update Password</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="success-toast" id="toast">
+        <i class="fa-solid fa-circle-check"></i>
+        <span id="toastMsg">Saved successfully.</span>
+    </div>
+
+    <script>
+        /* =========================================================
+           PASSWORD — SHA-256 HASHING via Web Crypto API
+           Passwords are NEVER stored in plaintext.
+           Default password: ak24-admin
+        ========================================================= */
+        const DEFAULT_PASSWORD = 'ak24-admin';
+
+        async function sha256(message) {
+            const msgBuffer = new TextEncoder().encode(message);
+            const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
+            const hashArray = Array.from(new Uint8Array(hashBuffer));
+            return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+
+        async function initPasswordHash() {
+            if (!localStorage.getItem('ak24_pwHash')) {
+                const hash = await sha256(DEFAULT_PASSWORD);
+                localStorage.setItem('ak24_pwHash', hash);
+            }
+        }
+
+        async function verifyPassword(input) {
+            const storedHash = localStorage.getItem('ak24_pwHash');
+            const inputHash = await sha256(input);
+            return inputHash === storedHash;
+        }
+
+        initPasswordHash();
+
+        /* =========================================================
+           LOGIN
+        ========================================================= */
+        const loginScreen = document.getElementById('loginScreen');
+        const dashboardScreen = document.getElementById('dashboardScreen');
+        const passwordInput = document.getElementById('passwordInput');
+        const errorMsg = document.getElementById('loginError');
+
+        async function attemptLogin() {
+            const ok = await verifyPassword(passwordInput.value);
+            if (ok) {
+                loginScreen.style.display = 'none';
+                dashboardScreen.style.display = 'block';
+                renderWorks();
+                renderTrending();
+                loadSettings();
+                loadCurrentProject();
+            } else {
+                errorMsg.style.display = 'block';
+                passwordInput.style.borderColor = '#ff4d4d';
+                setTimeout(() => { passwordInput.style.borderColor = ''; }, 1500);
+            }
+        }
+        passwordInput.addEventListener('keypress', function (e) { if (e.key === 'Enter') attemptLogin(); });
+
+        /* =========================================================
+           TOAST
+        ========================================================= */
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMsg').textContent = msg;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        /* =========================================================
+           TABS
+        ========================================================= */
+        function switchTab(tabId, btn) {
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            btn.classList.add('active');
+        }
+
+        /* =========================================================
+           SITE COPY SETTINGS
+        ========================================================= */
+        function loadSettings() {
+            const s = JSON.parse(localStorage.getItem('ak24_settings')) || {};
+            document.getElementById('setHeadline').value = s.headline || 'We capture the unseen.';
+            document.getElementById('setSubtext').value = s.subtext || 'Welcome to ak24. A creative media company that bends reality through stunning design, video production, and deep cinematic experiences.';
+            document.getElementById('setEmail').value = s.email || 'message.ak24@gmail.com';
+            document.getElementById('setContactHeadline').value = s.contactHeadline || 'Ready to Create?';
+            document.getElementById('setContactSubtext').value = s.contactSubtext || 'Whether you need a commercial, a brand identity, or a visual overhaul, we are ready to build it.';
+        }
+
+        document.getElementById('settingsForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const newSettings = {
+                headline: document.getElementById('setHeadline').value,
+                subtext: document.getElementById('setSubtext').value,
+                email: document.getElementById('setEmail').value,
+                contactHeadline: document.getElementById('setContactHeadline').value,
+                contactSubtext: document.getElementById('setContactSubtext').value,
+            };
+            localStorage.setItem('ak24_settings', JSON.stringify(newSettings));
+            showToast('Site copy synced to live site!');
+        });
+
+        /* =========================================================
+           CURRENT PROJECT
+        ========================================================= */
+        function loadCurrentProject() {
+            const proj = JSON.parse(localStorage.getItem('ak24_currentProject')) || {};
+            document.getElementById('projTitle').value = proj.title || 'Midnight Downpour';
+            document.getElementById('projTag').value = proj.tag || 'Production Set';
+            document.getElementById('projDesc').value = proj.desc || 'We directed a highly intensive, rain-soaked shoot for an upcoming neo-noir short film.';
+            document.getElementById('projType').value = proj.type || 'image';
+            document.getElementById('projMediaUrl').value = proj.mediaUrl || './assets/real_project.png';
+        }
+
+        document.getElementById('projectForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const proj = {
+                title: document.getElementById('projTitle').value,
+                tag: document.getElementById('projTag').value,
+                desc: document.getElementById('projDesc').value,
+                type: document.getElementById('projType').value,
+                mediaUrl: document.getElementById('projMediaUrl').value,
+            };
+            localStorage.setItem('ak24_currentProject', JSON.stringify(proj));
+            showToast('Featured project updated!');
+        });
+
+        /* =========================================================
+           WORKS ARCHIVE
+        ========================================================= */
+        function toggleMediaInput() {
+            const type = document.getElementById('workType').value;
+            document.getElementById('mediaUrlLabel').innerText = type === 'video' ? 'YouTube Video Link or ID' : 'High-Res Image URL';
+            document.getElementById('workMediaUrl').placeholder = type === 'video' ? 'https://youtu.be/... or Video ID' : 'https://unsplash.com/...';
+            document.getElementById('ytPreviewGroup').style.display = type === 'video' ? 'block' : 'none';
+        }
+
+        let customWorks = JSON.parse(localStorage.getItem('ak24_works')) || [];
+        const worksList = document.getElementById('worksList');
+
+        function renderWorks() {
+            worksList.innerHTML = '';
+            if (customWorks.length === 0) {
+                worksList.innerHTML = '<p style="text-align:center; padding: 2rem 0; color:var(--text-dim);">No active projects in the grid.</p>';
+                return;
+            }
+            [...customWorks].reverse().forEach((work, index) => {
+                const actualIndex = customWorks.length - 1 - index;
+                const icon = work.type === 'video'
+                    ? '<i class="fa-brands fa-youtube" style="color:var(--primary);"></i>'
+                    : '<i class="fa-solid fa-image" style="color:var(--primary);"></i>';
+                const div = document.createElement('div');
+                div.className = 'work-item';
+                div.innerHTML = `
+                    <img src="${work.imagePreview || work.mediaUrl}" onerror="this.src='https://images.unsplash.com/photo-1542314831-c6a4d14eccbc?q=80&w=200'">
+                    <div class="work-details">
+                        <h4>${work.title} ${icon}</h4>
+                        <p>${work.category}</p>
+                    </div>
+                    <button class="btn-delete" title="Delete" onclick="deleteWork(${actualIndex})"><i class="fa-solid fa-trash"></i></button>
+                `;
+                worksList.appendChild(div);
+            });
+        }
+
+        document.getElementById('uploadForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const type = document.getElementById('workType').value;
+            const mediaUrl = document.getElementById('workMediaUrl').value;
+            let preview = mediaUrl;
+            
+            if (type === 'video') {
+                const customPreview = document.getElementById('workPreviewUrl').value;
+                let ytId = mediaUrl;
+                if (ytId.includes('youtube.com/watch?v=')) ytId = ytId.split('v=')[1].split('&')[0];
+                else if (ytId.includes('youtu.be/')) ytId = ytId.split('youtu.be/')[1].split('?')[0];
+                preview = customPreview || `https://img.youtube.com/vi/${ytId}/maxresdefault.jpg`;
+            }
+
+            customWorks.push({
+                type, mediaUrl, imagePreview: preview,
+                title: document.getElementById('workTitle').value,
+                category: document.getElementById('workCategory').value,
+            });
+            localStorage.setItem('ak24_works', JSON.stringify(customWorks));
+            showToast('Project published to Works Archive!');
+            this.reset();
+            toggleMediaInput();
+            renderWorks();
+        });
+
+        function deleteWork(index) {
+            if (confirm('Remove this project from the archive?')) {
+                customWorks.splice(index, 1);
+                localStorage.setItem('ak24_works', JSON.stringify(customWorks));
+                renderWorks();
+                showToast('Project removed.');
+            }
+        }
+
+        /* =========================================================
+           TRENDING MEDIA
+        ========================================================= */
+        let trendingItems = JSON.parse(localStorage.getItem('ak24_trending')) || [];
+        const trendingList = document.getElementById('trendingList');
+
+        function toggleTrendingInput() {
+            const type = document.getElementById('trendingType').value;
+            document.getElementById('trendingMediaLabel').innerText = type === 'video' ? 'YouTube URL / ID' : 'Image URL';
+            document.getElementById('trendingMediaUrl').placeholder = type === 'video' ? 'https://youtu.be/...' : 'https://...';
+            document.getElementById('trendingThumbGroup').style.display = type === 'video' ? 'block' : 'none';
+        }
+
+        function renderTrending() {
+            trendingList.innerHTML = '';
+            if (trendingItems.length === 0) {
+                trendingList.innerHTML = '<p style="text-align:center; padding: 2rem 0; color:var(--text-dim);">No trending items yet.</p>';
+                return;
+            }
+            [...trendingItems].reverse().forEach((item, index) => {
+                const actualIndex = trendingItems.length - 1 - index;
+                const icon = item.type === 'video'
+                    ? '<i class="fa-brands fa-youtube" style="color:var(--primary);"></i>'
+                    : '<i class="fa-solid fa-image" style="color:var(--primary);"></i>';
+                
+                let thumb = item.imagePreview || item.mediaUrl;
+                if (item.type === 'video' && !item.imagePreview) {
+                    let ytId = item.mediaUrl;
+                    if (ytId.includes('youtube.com/watch?v=')) ytId = ytId.split('v=')[1].split('&')[0];
+                    else if (ytId.includes('youtu.be/')) ytId = ytId.split('youtu.be/')[1].split('?')[0];
+                    thumb = `https://img.youtube.com/vi/${ytId}/mqdefault.jpg`;
+                }
+
+                const div = document.createElement('div');
+                div.className = 'work-item';
+                div.innerHTML = `
+                    <img src="${thumb}" onerror="this.src='https://images.unsplash.com/photo-1542314831-c6a4d14eccbc?q=80&w=200'">
+                    <div class="work-details">
+                        <h4>#${trendingItems.length - index} — ${item.title} ${icon}</h4>
+                        <p>${item.desc || 'No description'}</p>
+                    </div>
+                    <button class="btn-delete" title="Remove" onclick="deleteTrending(${actualIndex})"><i class="fa-solid fa-trash"></i></button>
+                `;
+                trendingList.appendChild(div);
+            });
+        }
+
+        document.getElementById('trendingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const type = document.getElementById('trendingType').value;
+            const mediaUrl = document.getElementById('trendingMediaUrl').value;
+            const customThumb = document.getElementById('trendingThumb').value;
+
+            trendingItems.push({
+                type, mediaUrl,
+                imagePreview: customThumb || null,
+                title: document.getElementById('trendingTitle').value,
+                desc: document.getElementById('trendingDesc').value,
+            });
+            localStorage.setItem('ak24_trending', JSON.stringify(trendingItems));
+            showToast('Added to Trending Media!');
+            this.reset();
+            toggleTrendingInput();
+            renderTrending();
+        });
+
+        function deleteTrending(index) {
+            if (confirm('Remove this item from trending?')) {
+                trendingItems.splice(index, 1);
+                localStorage.setItem('ak24_trending', JSON.stringify(trendingItems));
+                renderTrending();
+                showToast('Removed from trending.');
+            }
+        }
+
+        /* =========================================================
+           PASSWORD CHANGE (Security Tab)
+        ========================================================= */
+        document.getElementById('pwChangeForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const pwError = document.getElementById('pwError');
+            const current = document.getElementById('pwCurrent').value;
+            const newPw = document.getElementById('pwNew').value;
+            const confirm = document.getElementById('pwConfirm').value;
+
+            const currentOk = await verifyPassword(current);
+            if (!currentOk) {
+                pwError.textContent = 'Current password is incorrect.';
+                pwError.style.display = 'block';
+                return;
+            }
+            if (newPw.length < 8) {
+                pwError.textContent = 'New password must be at least 8 characters.';
+                pwError.style.display = 'block';
+                return;
+            }
+            if (newPw !== confirm) {
+                pwError.textContent = 'New passwords do not match.';
+                pwError.style.display = 'block';
+                return;
+            }
+
+            pwError.style.display = 'none';
+            const newHash = await sha256(newPw);
+            localStorage.setItem('ak24_pwHash', newHash);
+            document.getElementById('pwChangeForm').reset();
+            showToast('Password updated successfully!');
+        });
+    </script>
+</body>
+</html>
